@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transit Performance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>📦 Transit Performance Dashboard</h1>
+            <p class="subtitle">Real-time analysis of courier shipment tracking data</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards" id="summaryCards">
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3 id="totalShipments">-</h3>
+                    <p>Total Shipments</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⏱️</div>
+                <div class="card-content">
+                    <h3 id="avgTransit">-</h3>
+                    <p>Avg Transit Time</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <div class="card-content">
+                    <h3 id="slaCompliance">-</h3>
+                    <p>SLA Compliance</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚠️</div>
+                <div class="card-content">
+                    <h3 id="anomalies">-</h3>
+                    <p>Anomalies Detected</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('summary')">Summary Statistics</button>
+            <button class="tab-button" onclick="showTab('detailed')">Detailed Shipments</button>
+        </div>
+
+        <!-- Summary Tab -->
+        <div id="summaryTab" class="tab-content active">
+            <div class="section">
+                <h2>📈 Network-Level Statistics</h2>
+                <div class="table-container">
+                    <table id="summaryTable">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTableBody">
+                            <!-- Data loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Tab -->
+        <div id="detailedTab" class="tab-content">
+            <div class="section">
+                <div class="controls">
+                    <h2>🔍 Shipment Details</h2>
+                    <div class="filters">
+                        <input type="text" id="searchBox" placeholder="Search by tracking number..." onkeyup="filterTable()">
+                        <select id="filterSLA" onchange="filterTable()">
+                            <option value="">All SLA Status</option>
+                            <option value="true">SLA Compliant</option>
+                            <option value="false">SLA Non-Compliant</option>
+                        </select>
+                        <select id="filterAnomaly" onchange="filterTable()">
+                            <option value="">All Shipments</option>
+                            <option value="true">Anomalies Only</option>
+                            <option value="false">Normal Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="detailedTable">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">Tracking # ↕</th>
+                                <th onclick="sortTable(1)">Service Type ↕</th>
+                                <th onclick="sortTable(2)">Transit Hours ↕</th>
+                                <th onclick="sortTable(3)">Facilities ↕</th>
+                                <th onclick="sortTable(4)">SLA ↕</th>
+                                <th onclick="sortTable(5)">Anomaly ↕</th>
+                                <th>Origin</th>
+                                <th>Destination</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailedTableBody">
+                            <!-- Data loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button onclick="previousPage()">← Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button onclick="nextPage()">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Transit Performance Analysis | Data updated: <span id="lastUpdated"></span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

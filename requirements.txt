@@ -1,0 +1,32 @@
+# Transit Performance Analysis - Python Dependencies
+
+# Core Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Date/Time Handling
+python-dateutil==2.8.2
+
+# Configuration Management
+PyYAML==6.0.1
+
+# Data Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.18.0
+
+# Statistical Analysis
+scipy==1.11.4
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Code Quality
+black==23.12.1
+flake8==7.0.0
+mypy==1.7.1
+
+# Utilities
+tqdm==4.66.1  # Progress bars
+tabulate==0.9.0  # Pretty tables
